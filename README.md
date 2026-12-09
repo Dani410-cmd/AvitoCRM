@@ -55,3 +55,20 @@ AI & LLM: Google Gemini API (модели линейки Flash/Pro), Pydantic v2
 Data & Очереди: PostgreSQL (карточки, логи), Redis (брокер сообщений, кэш диалогов)
 
 DevOps: Docker, Docker Compose
+
+## Локальный запуск
+
+В PowerShell создайте локальный файл окружения из шаблона и замените значения-заглушки:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Если меняете пользователя, пароль или имя базы, синхронно обновите `DATABASE_URL`.
+Затем запустите сервисы:
+
+```powershell
+docker compose up --build
+```
+
+Файл `.env` содержит локальные секреты и не добавляется в Git.
